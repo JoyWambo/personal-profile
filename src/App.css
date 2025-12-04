@@ -1,38 +1,93 @@
-.App {
+/* Container and background */
+.app-container {
   text-align: center;
-}
-
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
+  padding: 40px 20px;
+  font-family: Arial, sans-serif;
   min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+  background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+    url("https://images.unsplash.com/photo-1503424886309-26a48a19b1b2?auto=format&fit=crop&w=1470&q=80")
+      no-repeat center center fixed;
+  background-size: cover;
+  color: #fff;
+  text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.7);
+}
+
+/* Animated title */
+h1 {
+  font-size: 2.8rem;
+  margin-bottom: 30px;
+  color: #ffd700; /* gold */
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+  }
+  50% {
+    transform: scale(1.05);
+    text-shadow: 4px 4px 12px rgba(0, 0, 0, 0.8);
+  }
+  100% {
+    transform: scale(1);
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+  }
+}
+
+/* Toggle button */
+.toggle-btn {
+  padding: 12px 24px;
+  margin-bottom: 30px;
+  font-size: 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  background-color: #4caf50;
   color: white;
+  transition: background 0.3s, transform 0.2s;
 }
 
-.App-link {
-  color: #61dafb;
+.toggle-btn:hover {
+  background-color: #45a049;
+  transform: scale(1.05);
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+/* Profile grid */
+.profile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+  justify-items: center;
+}
+
+/* Profile card */
+.profile-card {
+  background-color: rgba(255, 255, 255, 0.9);
+  color: #333;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  padding: 20px;
+  width: 100%;
+  max-width: 300px;
+  transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+}
+
+.profile-card:hover {
+  transform: translateY(-5px) scale(1.03);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+  background-color: rgba(255, 255, 255, 1);
+}
+
+.profile-card img {
+  width: 100%;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+.timer {
+  margin-top: 10px;
+  font-style: italic;
+  color: #444;
 }
